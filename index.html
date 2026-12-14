@@ -1932,5 +1932,72 @@ load(true);setInterval(load,900000);
 if(sel)sel.addEventListener("change",function(){setTimeout(render,0)});
 })();
 </script>
+<script>
+/* ===== ربط الصور والفيديوهات تلقائيًا من فولدرات projects/ على GitHub =====
+   حط أي صورة أو فيديو في فولدر المشروع وهتظهر لوحدها.
+   - الصورة اللي اسمها يبدأ بـ cover هي الغلاف.
+   - اسم فيه plan أو floor = مخطط الوحدات. اسم فيه brochure (pdf) = البروشور. */
+(function(){
+ var REPO="mohamedsamy732000-lab/MoSamyConsultant-",BRANCH="main";
+ var FOLDER={"rabdan-edition":"rabdan"};            // لو اسم الفولدر مختلف عن id المشروع
+ var IMG=/\.(webp|jpe?g|png|avif|gif)$/i,VID=/\.(mp4|mov|webm|m4v)$/i;
+ var nat=function(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});};
+ var PR=window.PROJECTS||[];
+ var url=function(f,n){return "projects/"+f+"/"+encodeURIComponent(n);};
+ var hasData=function(a){return a&&a.some&&a.some(function(x){return typeof x==="string"&&x.indexOf("data:")===0;});};
+ function refreshCards(){
+  document.querySelectorAll("#projects .proj").forEach(function(a){
+   var p=PR[+a.dataset.i];if(!p)return;
+   var cv=p.cover||(p.images&&p.images[0])||"";var el=a.querySelector(".img");
+   if(cv&&el)el.style.backgroundImage='url("'+cv.replace(/"/g,"%22")+'")';
+  });
+ }
+ function apply(byFolder){
+  PR.forEach(function(p){
+   var f=FOLDER[p.id]||p.id,names=byFolder[f];if(!names||!names.length)return;
+   names=names.slice().sort(nat);
+   var imgs=[],plans=[],vids=[],cover="",pdf="";
+   names.forEach(function(n){
+    if(IMG.test(n)){
+     if(/(plan|floor)/i.test(n))plans.push(url(f,n));
+     else if(/^cover/i.test(n))cover=url(f,n);
+     else imgs.push(url(f,n));
+    }else if(VID.test(n))vids.push(url(f,n));
+    else if(/\.pdf$/i.test(n)&&/brochure/i.test(n))pdf=url(f,n);
+   });
+   if(cover||imgs.length){
+    if(!hasData(p.images)){p.images=(cover?[cover]:[]).concat(imgs);}
+    if(cover&&!hasData(p.images))p.cover=cover;
+    else if(!p.cover&&!hasData(p.images)&&p.images[0])p.cover=p.images[0];
+   }
+   if(plans.length)p.floorplans=plans;
+   if(vids.length)p.videos=vids;
+   if(pdf&&!p.brochure)p.brochure=pdf;
+  });
+  refreshCards();
+ }
+ /* احتياطي لو GitHub API مش متاح (حد الطلبات) */
+ apply({
+  "grosvenor-house-dubai-south":["Cover.WEBP","IMG_7252.WEBP","IMG_7253.WEBP","IMG_7254.WEBP","IMG_7255.WEBP","IMG_7256.WEBP","IMG_7257.WEBP"],
+  "barari-palace":["barari-video-1.MP4"]
+ });
+ function fromTree(tree){
+  var m={};
+  (tree||[]).forEach(function(t){
+   if(t.type!=="blob"||t.path.indexOf("projects/")!==0)return;
+   var parts=t.path.split("/");if(parts.length!==3)return;
+   (m[parts[1]]=m[parts[1]]||[]).push(parts[2]);
+  });
+  return m;
+ }
+ var KEY="ms_tree_v1",cached=null;
+ try{cached=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
+ if(cached){apply(cached);return;}
+ fetch("https://api.github.com/repos/"+REPO+"/git/trees/"+BRANCH+"?recursive=1")
+  .then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(j){var m=fromTree(j.tree);apply(m);try{sessionStorage.setItem(KEY,JSON.stringify(m));}catch(e){}})
+  .catch(function(){});
+})();
+</script>
 </body>
 </html>
