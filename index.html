@@ -166,7 +166,9 @@ main,footer{position:relative;z-index:1}
 .reel .poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel .rbody{padding:12px 16px;font-size:15px;color:var(--muted)}
 .reel .rbody a{color:var(--ink);font-weight:600}
-.reel .rcap{padding:10px 12px;font-size:14px;line-height:1.7;color:var(--ink);text-align:start;white-space:pre-line;overflow-wrap:anywhere}
+.reel .rcapon{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:18px 16px 92px;text-align:center;font-weight:700;line-height:1.6;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
+.reel.capon .play{inset:auto 0 18px 0;margin:0 auto;z-index:2}
+.reel .poster.hascov::before{content:"";position:absolute;inset:0;background:rgba(8,19,22,.55)}
 @media (max-width:760px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}.reel{flex:0 0 74%;scroll-snap-align:start}}
 
 /* ريلز: مربعات صغيرة، والضغط يفتح الريل في نافذة */
@@ -1180,19 +1182,20 @@ const openR=el=>{lastF=document.activeElement;rbox.replaceChildren(el);rm.hidden
 rm.addEventListener("click",e=>{if(e.target===rm||e.target.classList.contains("x"))closeR();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rm.hidden){e.preventDefault();closeR();}});
 function drawReels(list){box.replaceChildren();(list.length?list:[null,null,null]).forEach(item=>{
- const it=(item&&typeof item==="object")?item:{url:item},u=it.url||null,cap=String(it.caption||it.title||"").trim();
+ const it=(item&&typeof item==="object")?item:{url:item},u=it.url||null,cap=String(it.caption||it.title||"").trim(),cov0=String(it.cover||it.image||"").trim(),cov=/^(https:\/\/[^\s"'<>]+|[\w][\w.\/-]*)\.(jpe?g|png|webp|gif|avif)(\?[^\s"'<>]*)?$/i.test(cov0)?cov0:"";
  const a=document.createElement("article");a.className="reel";
  const isFile=u&&/\.(mp4|webm|mov)(\?|$)/i.test(u);
  const m=u&&!isFile&&String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/),code=m&&m[1];
  const ok=isFile||code;
  a.innerHTML='<button class="poster" type="button"'+(ok?'':' aria-disabled="true"')+' aria-label="Play">'+(isFile?'<video muted playsinline preload="metadata" src="'+vidSrc(u)+'"></video>':'')+'<span class="play">'+PLAY+'</span></button>'+(ok?'':'<div class="rbody">ريل جديد قريبًا</div>');
  {const tv=a.querySelector(".poster video");if(tv)vidCover(tv);}
- if(cap){const c=document.createElement("div");c.className="rcap";c.textContent=cap;a.appendChild(c);}
+ if(cov){const p=a.querySelector(".poster");p.style.background='#10262b url("'+cov+'") center/cover no-repeat';}
+ if(cap){const p=a.querySelector(".poster"),c=document.createElement("span");c.className="rcapon";c.textContent=cap;c.style.fontSize=cap.length>110?"12px":cap.length>70?"14px":"16px";p.appendChild(c);a.classList.add("capon");if(cov)p.classList.add("hascov");}
  if(ok)a.querySelector(".poster").addEventListener("click",()=>{
   let el;
   if(isFile){el=document.createElement("video");el.src=u;el.controls=true;el.autoplay=true;el.playsInline=true;}
   else{
-   el=document.createElement("div");el.className="rwrap";
+   el=document.createElement("div");el.className="rwrap";if(cov)el.style.background='#000 url("'+cov+'") center/cover no-repeat';
    const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+code+"/embed/";f.title="Reel";f.setAttribute("scrolling","no");f.setAttribute("allow","autoplay; encrypted-media; fullscreen");f.tabIndex=-1;
    const t=document.createElement("a");t.className="rtap";t.href="https://www.instagram.com/reel/"+code+"/";t.target="_blank";t.rel="noopener";t.setAttribute("aria-label","Instagram");t.textContent=(typeof T==="function"?T("افتح على انستجرام"):"افتح على انستجرام");
    el.append(f,t);
