@@ -3,39 +3,37 @@ name: Attach project images
 on:
   push:
     paths:
-      - "projects/**"
+      - "projects/**"      # أي رفع صور/بروشور في مجلد المشاريع يشغّله
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
-  attach-images:
+  attach:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install Pillow
-        run: pip install --upgrade pip pillow
+      - run: pip install pillow
 
-      - name: Run image attachment script
+      - name: Link files to projects
+        run: python scripts/attach_images.py
+
+      - name: Commit and push if changed
         env:
-          INDEX_FILE: index.html
-          PROJECTS_DIR: projects
-        run: python3 scripts/attach_images.py
-
-      - name: Commit and push changes
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add index.html projects
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: attach project media and optimize images"
+          git add -A index.html projects
+          if ! git diff --cached --quiet; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Attach project images"
             git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
           fi
