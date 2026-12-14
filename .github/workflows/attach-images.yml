@@ -1,0 +1,41 @@
+name: Attach project images
+
+on:
+  push:
+    paths:
+      - "projects/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: pip install --upgrade pip pillow
+
+      - name: Run image attachment script
+        env:
+          INDEX_FILE: index.html
+          PROJECTS_DIR: projects
+        run: python3 scripts/attach_images.py
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add index.html projects
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: attach project media and optimize images"
+            git push
+          fi
