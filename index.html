@@ -484,8 +484,8 @@ html[dir="rtl"] .gprev svg{transform:none}
 /* ===== الريل: الفيديو فقط (قص إطار انستجرام) والضغط يفتح انستجرام ===== */
 .rmodal .box{max-width:100%}
 .rmodal .rwrap{position:absolute;inset:0;overflow:hidden;background:#000}
-.rmodal .rwrap iframe{position:absolute;inset:auto;max-width:none;pointer-events:none}
-.rmodal .rtap{position:absolute;inset:0;z-index:1;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rmodal .rwrap iframe{position:absolute;inset:auto;max-width:none;pointer-events:auto}
+.rmodal .rtap{position:absolute;inset-inline:0;bottom:12px;margin:0 auto;width:max-content;z-index:2;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid #d4aa56;color:#fff;font-size:13px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 .wa-float{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:#128c4a;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:99px;box-shadow:0 4px 16px rgba(0,0,0,.28)}
 .wa-float svg{width:22px;height:22px;fill:#fff;flex:none}
@@ -1178,7 +1178,7 @@ const closeR=()=>{rm.hidden=true;const cw=rbox.firstElementChild;if(cw&&cw._unfi
 const openR=el=>{lastF=document.activeElement;rbox.replaceChildren(el);rm.hidden=false;document.body.style.overflow="hidden";rm.querySelector(".x").focus();};
 rm.addEventListener("click",e=>{if(e.target===rm||e.target.classList.contains("x"))closeR();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rm.hidden){e.preventDefault();closeR();}});
-(REELS.length?REELS:[null,null,null]).forEach(u=>{
+function drawReels(list){box.replaceChildren();(list.length?list:[null,null,null]).forEach(u=>{
  const a=document.createElement("article");a.className="reel";
  const isFile=u&&/\.(mp4|webm|mov)(\?|$)/i.test(u);
  const m=u&&!isFile&&String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/),code=m&&m[1];
@@ -1191,7 +1191,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rm.hidden){e.preve
   else{
    el=document.createElement("div");el.className="rwrap";
    const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+code+"/embed/";f.title="Reel";f.setAttribute("scrolling","no");f.setAttribute("allow","autoplay; encrypted-media; fullscreen");f.tabIndex=-1;
-   const t=document.createElement("a");t.className="rtap";t.href="https://www.instagram.com/reel/"+code+"/";t.target="_blank";t.rel="noopener";t.setAttribute("aria-label","Instagram");
+   const t=document.createElement("a");t.className="rtap";t.href="https://www.instagram.com/reel/"+code+"/";t.target="_blank";t.rel="noopener";t.setAttribute("aria-label","Instagram");t.textContent=(typeof T==="function"?T("افتح على انستجرام"):"افتح على انستجرام");
    el.append(f,t);
    /* قص إطار انستجرام: نعرض الفيديو فقط. لو ظهر جزء من الهيدر أو الفوتر عدّل الرقمين دول */
    const HEAD=54,RATIO=1.25;
@@ -1209,6 +1209,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rm.hidden){e.preve
  });
  box.appendChild(a);
 });}
+drawReels(REELS);
+/* ريلز تلقائية من reels.json: ضيف رابط الريل الجديد في الملف وهيظهر */
+fetch("reels.json?v="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+ const l=(Array.isArray(d)?d:(d&&d.reels)||[]).filter(x=>typeof x==="string"&&(/^https:\/\/(www\.)?instagram\.com\//.test(x)||/^(reels\/|https:\/\/)[^\s"'<>]+\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(x)));
+ if(l.length)drawReels(l);
+}).catch(()=>{});
+}
 
 
 // ===== فتح كل قسم في نافذة منبثقة =====
