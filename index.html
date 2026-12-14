@@ -166,6 +166,7 @@ main,footer{position:relative;z-index:1}
 .reel .poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel .rbody{padding:12px 16px;font-size:15px;color:var(--muted)}
 .reel .rbody a{color:var(--ink);font-weight:600}
+.reel .rcap{padding:10px 12px;font-size:14px;line-height:1.7;color:var(--ink);text-align:start;white-space:pre-line;overflow-wrap:anywhere}
 @media (max-width:760px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}.reel{flex:0 0 74%;scroll-snap-align:start}}
 
 /* ريلز: مربعات صغيرة، والضغط يفتح الريل في نافذة */
@@ -1178,13 +1179,15 @@ const closeR=()=>{rm.hidden=true;const cw=rbox.firstElementChild;if(cw&&cw._unfi
 const openR=el=>{lastF=document.activeElement;rbox.replaceChildren(el);rm.hidden=false;document.body.style.overflow="hidden";rm.querySelector(".x").focus();};
 rm.addEventListener("click",e=>{if(e.target===rm||e.target.classList.contains("x"))closeR();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!rm.hidden){e.preventDefault();closeR();}});
-function drawReels(list){box.replaceChildren();(list.length?list:[null,null,null]).forEach(u=>{
+function drawReels(list){box.replaceChildren();(list.length?list:[null,null,null]).forEach(item=>{
+ const it=(item&&typeof item==="object")?item:{url:item},u=it.url||null,cap=String(it.caption||it.title||"").trim();
  const a=document.createElement("article");a.className="reel";
  const isFile=u&&/\.(mp4|webm|mov)(\?|$)/i.test(u);
  const m=u&&!isFile&&String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/),code=m&&m[1];
  const ok=isFile||code;
  a.innerHTML='<button class="poster" type="button"'+(ok?'':' aria-disabled="true"')+' aria-label="Play">'+(isFile?'<video muted playsinline preload="metadata" src="'+vidSrc(u)+'"></video>':'')+'<span class="play">'+PLAY+'</span></button>'+(ok?'':'<div class="rbody">ريل جديد قريبًا</div>');
  {const tv=a.querySelector(".poster video");if(tv)vidCover(tv);}
+ if(cap){const c=document.createElement("div");c.className="rcap";c.textContent=cap;a.appendChild(c);}
  if(ok)a.querySelector(".poster").addEventListener("click",()=>{
   let el;
   if(isFile){el=document.createElement("video");el.src=u;el.controls=true;el.autoplay=true;el.playsInline=true;}
@@ -1212,7 +1215,7 @@ function drawReels(list){box.replaceChildren();(list.length?list:[null,null,null
 drawReels(REELS);
 /* ريلز تلقائية من reels.json: ضيف رابط الريل الجديد في الملف وهيظهر */
 fetch("reels.json?v="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
- const l=(Array.isArray(d)?d:(d&&d.reels)||[]).filter(x=>typeof x==="string"&&(/^https:\/\/(www\.)?instagram\.com\//.test(x)||/^(reels\/|https:\/\/)[^\s"'<>]+\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(x)));
+ const l=(Array.isArray(d)?d:(d&&d.reels)||[]).filter(x=>{const v=(x&&typeof x==="object")?x.url:x;return typeof v==="string"&&(/^https:\/\/(www\.)?instagram\.com\//.test(v)||/^(reels\/|https:\/\/)[^\s"'<>]+\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(v));});
  if(l.length)drawReels(l);
 }).catch(()=>{});
 }
