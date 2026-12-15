@@ -1908,28 +1908,28 @@ html[dir="ltr"] .sb-track{animation-name:sbL}
 </style>
 <style id="news-bar-style">
 .news-bar{position:relative;background:linear-gradient(180deg,#16353d 0%,var(--deep) 100%);color:#fff;border-top:1px solid rgba(212,170,86,.35);border-bottom:1px solid rgba(212,170,86,.6)}
-.nb-wrap{display:flex;align-items:center;gap:12px;padding:10px 0}
-.nb-label{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:152px;margin-inline-start:12px;padding:8px 10px;background:linear-gradient(135deg,#efcf85 0%,#d4aa56 55%,#b98a35 100%);color:var(--deep);border-radius:12px;text-align:center;line-height:1.3;position:relative;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4)}
-.nb-label b{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:800;font-size:13px;text-wrap:balance}
-.nb-label small{display:block;font-size:10px;font-weight:700;line-height:1.45;color:rgba(16,38,43,.85);text-wrap:balance}
-.nb-label small::before{content:"";display:inline-block;vertical-align:middle;width:7px;height:7px;margin-inline-end:6px;border-radius:50%;background:var(--deep);animation:nbPulse 2s ease-out infinite}
+.nb-wrap{display:flex;align-items:center;gap:16px;padding:16px 0}
+.nb-label{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:190px;margin-inline-start:12px;padding:14px 14px;background:linear-gradient(135deg,#efcf85 0%,#d4aa56 55%,#b98a35 100%);color:var(--deep);border-radius:14px;text-align:center;line-height:1.35;position:relative;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.nb-label b{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:800;font-size:16.5px;text-wrap:balance}
+.nb-label small{display:block;font-size:12px;font-weight:700;line-height:1.45;color:rgba(16,38,43,.85);text-wrap:balance}
+.nb-label small::before{content:"";display:inline-block;vertical-align:middle;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:var(--deep);animation:nbPulse 2s ease-out infinite}
 @keyframes nbPulse{0%{box-shadow:0 0 0 0 rgba(16,38,43,.55)}70%,100%{box-shadow:0 0 0 7px rgba(16,38,43,0)}}
-.nb-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.nb-track{display:flex;align-items:center;width:max-content;margin:0;padding:2px 0;list-style:none;animation:nbR 90s linear infinite}
-html[dir="ltr"] .nb-track{animation-name:nbL}
-.nb-view:hover .nb-track,.nb-view:focus-within .nb-track{animation-play-state:paused}
-.nb-track li{flex:none;margin-inline-end:12px}
-.nb-item{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;color:#fff;text-decoration:none;white-space:nowrap;font-size:14.5px;line-height:1.8;background:rgba(255,255,255,.07);border:1px solid rgba(212,170,86,.3);border-radius:999px;transition:background .2s,border-color .2s}
+/* الخبر بينزل من فوق الشريط ويقعد 5 ثواني ويختفي */
+.nb-view{flex:1;min-width:0;position:relative;height:84px;overflow:hidden}
+.nb-track{position:relative;height:100%;margin:0;padding:0;list-style:none}
+.nb-track li{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-inline-end:12px;opacity:0;transform:translateY(-120%);visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .4s ease,visibility 0s .65s}
+.nb-track li.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .35s ease,visibility 0s}
+.nb-track li.out{opacity:0;transform:none;visibility:visible;transition:opacity .45s ease}
+.nb-item{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:10px 26px;color:#fff;text-decoration:none;font-size:19px;line-height:1.55;background:rgba(255,255,255,.08);border:1px solid rgba(212,170,86,.4);border-radius:18px;transition:background .2s,border-color .2s}
 .nb-item:hover,.nb-item:focus-visible{background:rgba(212,170,86,.17);border-color:#d4aa56}
 .nb-item:hover .nb-ttl{text-decoration:underline;text-underline-offset:4px}
 .nb-item::after{content:"";flex:none;width:12px;height:12px;background:#d4aa56;opacity:.85;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
 html[dir="rtl"] .nb-item::after{transform:scaleX(-1)}
-.nb-src{flex:none;margin-inline-start:-7px;padding:0 10px;border-radius:999px;background:rgba(212,170,86,.2);color:#f0d38c;font-size:11.5px;font-weight:700;line-height:1.9}
-.nb-ttl{font-weight:500}
-@keyframes nbR{to{transform:translateX(50%)}}
-@keyframes nbL{to{transform:translateX(-50%)}}
-@media (max-width:760px){.nb-wrap{gap:8px;padding:8px 0}.nb-label{width:120px;padding:6px 8px}.nb-label b{font-size:11.5px}.nb-label small{font-size:9.5px}.nb-label small::before{margin-inline-end:5px}.nb-item{font-size:13.5px;padding:4px 12px}.nb-src{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.nb-track{animation:none}.nb-label small::before{animation:none}.nb-view{overflow-x:auto;scrollbar-width:thin;-webkit-mask-image:none;mask-image:none}.nb-track li[aria-hidden="true"]{display:none}}
+.nb-item::after{width:16px;height:16px}
+.nb-src{flex:none;padding:2px 14px;border-radius:999px;background:rgba(212,170,86,.22);color:#f0d38c;font-size:13.5px;font-weight:700;line-height:1.7;white-space:nowrap}
+.nb-ttl{font-weight:600;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:760px){.nb-wrap{gap:10px;padding:12px 0}.nb-label{width:124px;padding:10px 8px}.nb-label b{font-size:13px}.nb-label small{font-size:10.5px}.nb-label small::before{margin-inline-end:5px}.nb-view{height:108px}.nb-item{font-size:14.5px;padding:8px 14px;border-radius:14px;flex-direction:column;align-items:flex-start;gap:6px}.nb-item::after{display:none}.nb-src{font-size:11.5px;padding:0 10px}.nb-ttl{-webkit-line-clamp:3;line-height:1.5}}
+@media (prefers-reduced-motion:reduce){.nb-track li,.nb-track li.on,.nb-track li.out{transition:none;transform:none}.nb-label small::before{animation:none}}
 </style>
 <script>
 (function(){
@@ -1937,26 +1937,45 @@ var track=document.getElementById("nbTrack"),label=document.getElementById("nbLb
 var FB={ar:"تابع آخر أخبار سوق دبي العقاري",en:"Follow the latest Dubai property market news",es:"Sigue las últimas noticias del mercado inmobiliario de Dubái",it:"Segui le ultime notizie sul mercato immobiliare di Dubai",ur:"دبئی کی پراپرٹی مارکیٹ کی تازہ ترین خبریں دیکھیں",hi:"दुबई प्रॉपर्टी बाज़ार की ताज़ा खबरें देखें"};
 function cur(){return sel?sel.value:"ar"}
 function feed(){return cur()==="ar"||cur()==="ur"?"ar":"en"}
-function mk(href,src,ttl,dup){
+var items=[],timer=null,paused=false,view=document.getElementById("nbView");
+function mk(href,src,ttl){
  var li=document.createElement("li"),a=document.createElement("a");
- a.className="nb-item";a.href=href;a.target="_blank";a.rel="noopener noreferrer";
+ a.className="nb-item";a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.tabIndex=-1;
  if(src){var s=document.createElement("span");s.className="nb-src";s.textContent=src;a.appendChild(s)}
  var t=document.createElement("span");t.className="nb-ttl";t.setAttribute("dir","auto");t.textContent=ttl;a.appendChild(t);
- if(dup){li.setAttribute("aria-hidden","true");a.tabIndex=-1}
- li.appendChild(a);return li;
+ li.setAttribute("aria-hidden","true");li.appendChild(a);return li;
+}
+function setOn(li,on){li.classList.toggle("on",on);li.setAttribute("aria-hidden",on?"false":"true");li.firstChild.tabIndex=on?0:-1}
+function show(i){
+ var li=items[i];if(!li)return;
+ li.classList.remove("out");void li.offsetWidth;setOn(li,true);
+ if(items.length<2)return;
+ /* 0.65 ثانية نزول + 5 ثواني وقوف، وبعدها يختفي ويجي اللي بعده */
+ timer=setTimeout(function hide(){
+  if(paused){timer=setTimeout(hide,300);return}
+  setOn(li,false);li.classList.add("out");
+  timer=setTimeout(function(){li.classList.remove("out");show((i+1)%items.length)},500);
+ },5650);
 }
 function render(){
+ clearTimeout(timer);
  var k=feed(),raw=(DATA&&Array.isArray(DATA[k]))?DATA[k]:[];
  var list=raw.filter(function(i){return i&&i.title&&/^https:\/\//.test(i.link||"")}).slice(0,12).map(function(i){return [i.link,i.source||"",i.title]});
  if(!list.length){
   var q=k==="ar"?"q=%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%AF%D8%A8%D9%8A&hl=ar&gl=AE&ceid=AE%3Aar":"q=Dubai%20real%20estate&hl=en&gl=AE&ceid=AE%3Aen";
   list=[["https://news.google.com/search?"+q,"",FB[cur()]||FB.en]];
  }
- var reps=Math.max(1,Math.ceil(8/list.length));
- track.textContent="";
- for(var g=0;g<2;g++)for(var r=0;r<reps;r++)list.forEach(function(x){track.appendChild(mk(x[0],x[1],x[2],g===1))});
- var w=track.scrollWidth/2;track.style.animationDuration=Math.max(30,Math.round(w/55))+"s";
+
+ track.textContent="";items=[];
+ list.forEach(function(x){var li=mk(x[0],x[1],x[2]);items.push(li);track.appendChild(li)});
+ show(0);
  if(DATA&&DATA.updated){var d=new Date(DATA.updated);if(!isNaN(d))label.title=d.toLocaleDateString()}
+}
+if(view){
+ view.addEventListener("mouseenter",function(){paused=true});
+ view.addEventListener("mouseleave",function(){paused=false});
+ view.addEventListener("focusin",function(){paused=true});
+ view.addEventListener("focusout",function(){paused=false});
 }
 render();
 function load(first){fetch("news.json?v="+Math.floor(Date.now()/900000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;if(first||!DATA||d.updated!==DATA.updated){DATA=d;render()}}).catch(function(){});}
