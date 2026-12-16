@@ -636,21 +636,31 @@ main section .wrap>h2.in::after{width:64px}
 </div></header></div>
 <div class="news-bar" role="region" aria-labelledby="nbLbl"><div class="nb-box"><div class="nb-head"><div class="nb-label" id="nbLbl"><b>أخبار دبي العقارية</b><small>بتتحدّث على مدار الساعة</small></div><span class="nb-dots" id="nbDots" aria-hidden="true"></span></div><div class="nb-stage"><div class="nb-view" id="nbView"><ul class="nb-track" id="nbTrack"></ul></div></div></div></div> <div class="dxl" id="dxl" role="region" aria-labelledby="dxlT"><div class="wrap">
 <style>
-.dxc{background:var(--deep);color:var(--deep-ink);border-radius:8px;border-inline-start:4px solid #d4aa56;padding:12px 16px;max-width:560px;margin:auto}
-.dxc h2,.dxm h2{font-size:17px;margin:0}.dxc .s,.dxm .s{font-size:12px;opacity:.75}
-.dxc-n{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 10px}.dxc-n b{display:block;font-size:24px;color:#d4aa56;font-variant-numeric:tabular-nums}.dxc-n span{font-size:13px}
-.dxb{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;padding:4px 18px;border:1px solid #d4aa56;background:#d4aa56;color:#10262b}
+.dxc{max-width:560px;margin:auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);color:var(--ink)}
+.dxc-top{background:var(--deep);color:var(--deep-ink);padding:14px 18px 16px;text-align:center}
+.dxc h2,.dxm h2{font-size:18px;margin:0}.dxc .s,.dxm .s{font-size:12px;opacity:.75;line-height:1.6}
+.dxc-top small{display:block;margin-top:10px;font-size:13px}
+.dxc-top>b{display:block;font-size:clamp(32px,10vw,46px);line-height:1.3;color:#d4aa56;font-variant-numeric:tabular-nums}
+.dxc-2{display:grid;grid-template-columns:1fr 1fr;text-align:center;border-bottom:1px solid var(--line)}
+.dxc-2>div{padding:10px}.dxc-2>div+div{border-inline-start:1px solid var(--line)}.dxc-2 span{font-size:12px;color:var(--muted)}.dxc-2 b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.dxc-a{display:flex;gap:8px;padding:12px}.dxc-a .dxb{flex:1;padding:8px}
+.dxb{font:inherit;font-size:14px;cursor:pointer;border-radius:99px;padding:5px 18px;border:1px solid #d4aa56;background:#d4aa56;color:#10262b}
 .dxb.o{background:transparent;color:inherit}.dxb:disabled{opacity:.5}
 .dxm{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
-.dxm-h{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dxm-h h2{flex:1}.dxm-b{max-width:760px;margin:auto;padding:14px 16px 40px}.dxm .dxc-n b{color:var(--accent)}
-.dxm h3{font-size:15px;margin:16px 0 4px}
+.dxm-h{position:sticky;top:0;z-index:1;background:var(--deep);color:var(--deep-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;gap:8px;align-items:center}
+.dxm-h h2{flex:1}.dxm-b{max-width:760px;margin:auto;padding:14px 16px 40px}
+.dxm-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dxm-k>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dxm-k>div:first-child{grid-column:1/-1}.dxm-k span{font-size:12px;color:var(--muted)}.dxm-k b{display:block;font-size:22px;color:var(--accent)}
+.dxm h3{font-size:16px;margin:20px 0 6px}
+.dxr{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dxr i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#d4aa56;display:grid;place-items:center;font-size:12px}
+.dxr u{grid-column:2/-1;height:5px;border-radius:3px;background:var(--land);text-decoration:none;overflow:hidden}.dxr u em{display:block;height:100%;background:var(--accent)}
 </style>
-<div class="dxc"><h2 id="dxlT"></h2><div class="s" id="dxlSt" aria-live="polite"></div>
-<div class="dxc-n"><div><span id="dxlL1"></span><b id="dxlTotal">—</b></div><div><span id="dxlL2"></span><b id="dxlCount">—</b></div></div>
-<button type="button" class="dxb" id="dxlMore"></button> <button type="button" class="dxb o dxlUp"></button></div>
+<div class="dxc"><div class="dxc-top"><h2 id="dxlT"></h2><div class="s" id="dxlSt" aria-live="polite"></div><small id="dxlL1"></small><b id="dxlTotal">—</b></div>
+<div class="dxc-2"><div><span id="dxlL2"></span><b id="dxlCount">—</b></div><div><span id="dxlL3"></span><b id="dxlPsf">—</b></div></div>
+<div class="dxc-a"><button type="button" class="dxb" id="dxlMore"></button><button type="button" class="dxb o dxlUp"></button></div></div>
 <dialog class="dxm" id="dxlM" aria-labelledby="dxlMT"><div class="dxm-h"><h2 id="dxlMT"></h2><button type="button" class="dxb dxlUp"></button><button type="button" class="dxb o" id="dxlX"></button></div>
-<div class="dxm-b"><div class="s" id="dxlSt2"></div><div class="dxc-n" id="dxlSum"></div><h3 id="dxlH1"></h3><div id="dxlAreas"></div><h3 id="dxlH2"></h3><div id="dxlFeed"></div><p><button type="button" class="dxb" id="dxlNext"></button></p><p class="dxl-nt" id="dxlSrc"></p></div></dialog>
+<div class="dxm-b"><div class="s" id="dxlSt2"></div><div class="dxm-k" id="dxlSum"></div><h3 id="dxlH1"></h3><div id="dxlAreas"></div><h3 id="dxlH2"></h3><div id="dxlFeed"></div><p><button type="button" class="dxb" id="dxlNext"></button></p><p class="dxl-nt" id="dxlSrc"></p></div></dialog>
 </div></div>
 <div class="steps-bar" role="region" aria-labelledby="sbLbl"><div class="sb-wrap"><div class="sb-label" id="sbLbl">خطوات العمل معايا</div><div class="sb-view"><ol class="sb-track"><li class="sb-item"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li></ol></div></div></div>  <div class="hero" id="home"><div class="wrap">
 <div>
@@ -2278,12 +2288,16 @@ function render(){
  $("dxlSt").textContent=$("dxlSt2").textContent=status();
  $("dxlL1").textContent=t("مبلغ الصفقات (درهم)","Total value (AED)");$("dxlL2").textContent=t("عدد الصفقات","Deals");
  $("dxlTotal").textContent=has?money(d.total):"—";$("dxlCount").textContent=has?nf.format(d.count):"—";
+ var psf=d.psm?nf.format(Math.round(d.psm/10.7639)):"—",am={};
+ L.forEach(function(x){var a=am[x.area]||(am[x.area]=[x.area_ar||x.area,x.area,0,0]);a[2]++;a[3]+=x.value});
+ var A=Object.keys(am).map(function(k){return am[k]}).sort(function(a,b){return b[3]-a[3]});
+ $("dxlL3").textContent=t("متوسط سعر القدم (درهم)","Avg price per sq ft (AED)");$("dxlPsf").textContent=psf;
  $("dxlMore").textContent=t("المزيد","More");$("dxlX").textContent=t("إغلاق","Close");$("dxlNext").textContent=t("اعرض صفقات أكتر","Show more deals");
  [].forEach.call(document.querySelectorAll(".dxlUp"),function(b){b.textContent=busy?t("بيحدّث…","Updating…"):t("تحديث","Refresh");b.disabled=busy});
- $("dxlSum").innerHTML=has?[[t("المبلغ (درهم)","Value (AED)"),nf.format(d.total)],[t("العدد","Deals"),nf.format(d.count)],[t("متوسط سعر المتر","Avg price per m²"),d.psm?nf.format(d.psm):"—"]].map(function(x){return"<div><span>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join(""):"";
- $("dxlH1").textContent=t("المناطق","Areas");$("dxlH2").textContent=t("كل الصفقات","All deals");
- $("dxlAreas").innerHTML=(d.areas||[]).map(function(a){return'<div class="dxl-dl"><div>'+esc(a[0])+'<div class="s">'+nf.format(a[1])+t(" صفقة"," deals")+'</div></div><div>'+money(a[2])+"</div></div>"}).join("");
- $("dxlFeed").innerHTML=L.slice(0,shown).map(function(x){return'<div class="dxl-dl"><div>'+esc(t(x.type_ar||x.type,x.type))+t(" في "," in ")+esc(t(x.area_ar||x.area,x.area))+'<div class="s">'+[x.project,x.rooms,x.sqm?nf.format(x.sqm)+t(" م²"," m²"):"",x.offplan,String(x.time).slice(11,16)].filter(Boolean).map(esc).join(" | ")+'</div></div><div>'+money(x.value)+"</div></div>"}).join("");
+ $("dxlSum").innerHTML=has?[[t("المبلغ (درهم)","Value (AED)"),nf.format(d.total)],[t("العدد","Deals"),nf.format(d.count)],[t("متوسط سعر القدم (درهم)","Avg price per sq ft (AED)"),psf]].map(function(x){return"<div><span>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join(""):"";
+ $("dxlH1").textContent=t("المناطق حسب إجمالي المبلغ","Areas by total value");$("dxlH2").textContent=t("كل الصفقات","All deals");
+ $("dxlAreas").innerHTML=A.map(function(a,i){return'<div class="dxr"><i>'+(i+1)+'</i><div>'+esc(t(a[0],a[1]))+'<div class="s">'+nf.format(a[2])+t(" صفقة"," deals")+'</div></div><b>'+money(a[3])+'</b><u><em style="width:'+(A[0][3]?a[3]/A[0][3]*100:0)+'%"></em></u></div>'}).join("");
+ $("dxlFeed").innerHTML=L.slice(0,shown).map(function(x){return'<div class="dxl-dl"><div>'+esc(t(x.type_ar||x.type,x.type))+t(" في "," in ")+esc(t(x.area_ar||x.area,x.area))+'<div class="s">'+[x.project,x.rooms,x.sqm?nf.format(Math.round(x.sqm*10.7639))+t(" قدم²"," sq ft"):"",x.offplan,String(x.time).slice(11,16)].filter(Boolean).map(esc).join(" | ")+'</div></div><div>'+money(x.value)+"</div></div>"}).join("");
  $("dxlNext").hidden=L.length<=shown;
  $("dxlSrc").textContent=t("المصدر: البيانات المفتوحة لدائرة الأراضي والأملاك بدبي، وقد تتأخر عن لحظة إغلاق الصفقة.","Source: Dubai Land Department open data. Registration may lag behind closing.");
 }
