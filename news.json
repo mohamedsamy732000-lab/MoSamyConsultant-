@@ -1,12 +1,6 @@
 {
-  "updated": "2026-12-17T03:30:15Z",
+  "updated": "2026-12-17T04:34:03Z",
   "ar": [
-    {
-      "title": "سوق أبوظبي يتصدر البورصات الخليجية",
-      "link": "https://news.google.com/rss/articles/CBMi3gNBVV95cUxPVlRKT01zb0xhYTFkUkQ3N082bHBjdEJrOEc4Y0l5cGk0a0NFaGdIM3dzZnl0U21rQko5RGdYWjNjRW1oZk1pcnA2TkNrNDNtdW1oUVZEZlczQ0c3N3BJVEVkSTEyelZBLU9QQWY1MHRURllBWlZGcWJwSktjeFFBRWU3eFN5LUo5a3JwM3FTWVpCdzdjVk84QXVtTGJqcGJPRVAwSG05cGxYRGRMNlhPeEdfVEdzanIxV29nSHM5QmNLWlhodExNRjk5eTZtdGF5WTBKNWJDYVZobEtaSUpSdWV3VVM5M0lQcVJNOGJmaWtqWXhMXzZyMEh0TVdnVnZROUhGQ1NOUHV0LWcwWU1ISlNHTVZVMEw4SktKXzd3dlp3VldvRkZNanpxVmtEbGxhcFBFUlNkYURlSmxfc2F1aDRCc0hkbTZnUlY0bHh3MGxSdzlOV19DQ1Njd2FhaExiVmhqbUVzeVdSVGxsZFZtaEs2a0djQXcxYXVlNUNrd1FLUE8tTTRldUxmS1dmNGpmWWlPb2ZWWHYyN01zUEJxN1FyQWl3bXNqaXdIMjVWX2dhcGdRSmVGTTJzdFR6MDRoZW5SSTZFX2E1TE81MVRJTDQ4RmQ0M1d1WVNNeEZ3?oc=5",
-      "source": "صحيفة الخليج",
-      "date": "2026-12-16"
-    },
     {
       "title": "مليارا درهم تصرفات عقارات دبي الأربعاء",
       "link": "https://news.google.com/rss/articles/CBMi9wNBVV95cUxNa1l3d3dxRHFoZUNUdXQ2cDhVSXpEc1VPQnNkMy1WcVRHS0o0MXhRQUdVZEdZOW53UUpKU2JrUjhZWEk2OUw4QkZ3dDc1V0E0VlhwYzQ3QWtSZXpyQXp6NUQyclBPVmdzMm5sNWpfTVhRUy1KcTlSQlYtQ3JEb0NYZ01jWmwybkpZbTloYXNLaExUdEQ5aTFMZDJLQThXbHkwM2lXSk55TldrMk81cGdjeDBIcVlienB6S1EtQzR6QWZFcV9JU0pvRm9LQ0M5eXhPb1pVM3hPOERmVTRJNk5UQ1Jmb0s1RjJvWUJ5RC1OeEczX3JESnFUWVZ5clpZbko4djItbTRzZzdkZG50b1hiU1hTbktBcUtvNEE2M0NsbGlVQ3F6UWpiUklnQlVkRjZBa3JPU29Ba0NZVmNxcUhER3QzaDM2RW5xNmk4S1N4Skp5NGlLXzNjcmVmYUVkeC1TaHRFejhodTY2TWltQXBfNGhJVXBfWnF5S2I2N2xyU1dCUnFXbG5lUFgtcDlUTlE5RFFhSzF3aWJ5N19qRDRlbFpMSldLQlRQTEJubzhWX2lNd1hmeUtOT1Zra3d6VHBEajl0emt0dDliRDYyNW1uaXZIMFprQWdYZ1BYOTQ0aVJ3bnRFWWE4MHlKWXVsTEpwQjB1OEstUQ?oc=5",
@@ -72,9 +66,21 @@
       "link": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxNRXU2bkctdXAyYUtMejhzMXUzU2I5ZE5XT1dURVI3eGFoV3hrZ2d2OG1nM1k2eEpaUEFFb201NzFOcXJzWDFnbkg3a01vOWlqMERFYUg5Nk44MXZvSGRIcHRhUE4xTEphcUo4NkpVS0pmeEZjTUc5TzVhUWwzSzZOcUIxZHZ2dmFpQmFPSks1S2lrWTExUnhfM3F2NUtlQUpKU3lWWDE5SHg4VEhCVW9QYi1HZmxjUzRUZFVZSnI0aFdoLXBqakNSZzR1T3hqano0b2FRS09Qb0lhMUtvZ21zc1pFU1VWLVNwWkViaU5KcUpLQmhUbld3VVpmanJyUFpoeEhNUnpEaklXYUxsNXhvQkE2TkVSMld2b2puZ0FCRElra2s4Q3dwazRCTDhtOEZSSHRiU1QxZ1RiWDljR0dPV2xRbV9zUDZXWWpMcXJMX2hFVFhoUUhTcEttSmF4dGRxRDkyd09iTmpxRFI1ckU2V2NPdkE0RjhVTUJCNDhhd2pRLXV4ajZMX3RhZ2NsQ2tudFJIS28xSzNERmNFY0otWUpjdlhRT1MwX3h0U2k4V2VRd3VyQzlrQWplNTZ6dy1paGo5cTF6ZjJVTmp3TjVvcHFRaXN5eUVUcVZFQl9HcnVyMk1uUHfSAesDQVVfeXFMTWFxS19JbGctMDIwdW5pRVlmODBDVUJrVGN5RUVNLTFqSjM2OG5MRS1scV9IRkhEOEk2QlpMWXBTcXVrX2dLSDVHQXhFbHZLRWNIZmY0YTNQM0RiemJiZVlnRTVvbzNhdk93aHFPckctczI5TllGYWpDeHpKQlYzbWtRU1Z3NHdTVVJvaEtEaUlGS3RWeTQ1SkxUTXlFVEJENG01d2NOaGR0XzJIbWZpR09LOG5LZ3FnNHdLLVdudUVDOHMxWHJhaEltUUVpS3hXTlh4LXZWQ0dLcjZWMGpDWkxiaml0eUc1SmhwWmk2ZUQ0LVVWVjRxVTV1eTFyUmROSmhONlpfVXFZeHNFdUJMU0laaGttZXEySDd5UDdVZGZTempac00zZ0ZqT1pKZW9mNjZvMXNmMkZaSGtnNFlLdmpFZEl1RVFUQWNUTWVqb0NuLU5Sa3Fud3NkX0hydDJwRFl6N0puWlBmVHprdkdHUzkwZGxiZW1feEpqWk5HWk9OM0tsVkNtSm01UExyVkRpV1RndldxR2JqcmJBTEdQZmRPM3NlOURvelp4QU1leXB1QldwM2xyOUlWa1d4bmpIWEs4NmdfcXJjcTBaRy0wb0hZVnM1cks4a1c3eVY2bENMMlFmMDVNbEFIN3c?oc=5",
       "source": "سكاي نيوز عربية",
       "date": "2026-12-15"
+    },
+    {
+      "title": "5.8 مليارات درهم تصرفات عقارات دبي في يوم",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5WWXppal8tYlBqa2lWSGZTUzVndlJpbmZwNkdIOGZlZFE5UllrWDd6eFdHcGxvYlZLaXhibGJWVG0xSEpWQTNSSHVfZHAyWlg1UjBRRlU3Nm56Q1RjLVJMOUsyT3lOTlhMbDhZ?oc=5",
+      "source": "البيان",
+      "date": "2026-12-15"
     }
   ],
   "en": [
+    {
+      "title": "Dubai’s Property Tokens Put Liquidity to the Test",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNY2pMTk91Q0NOaFltOUlsMGI0VnNLb25oYmFqbUFmM1pNbnpRT3NWMW1VRkY2N1MwWkdEdjJ2bGFoeFFNZWU4TUdrOFlnTTVkdFhFU3BEWklmLTZabUNPWVkySi1lMVEwV3BaeGJJM19yZFV0b1YzUlU0SnZUZTQzOHlMSWVaY0k?oc=5",
+      "source": "Hubbis",
+      "date": "2026-12-17"
+    },
     {
       "title": "Dubai Announces Yet Another Multibillion-Dollar Megaproject",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbTROX05Gc0JDOTNCc3IyQkpKeXVfVkpmZEZnT2Y1STVXNkkwMUZzeW1nOUFMajBBQW1xWnhPMG9tOGxlTWJiT1hySkVPT1NVbVhfQzQ2dE9FMWtsS0MyYmxKMTV6czFNX3FWWFowQVI1UENZTDE0bFNUX3FOVE1xUEhUWlM0TDFnZjQtWWZfTzNsczZRczd0QTRn?oc=5",
@@ -139,12 +145,6 @@
       "title": "Kasumigaseki Properties Development Marks UAE Debut With Seven X Seven Residences",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5wbmdyRV9xd21ETFpaR29Bc0JRRTlJUnk3SnhLck1SaV9hb0hWUkxIeUJkcHdoV2QxeFloRHIwWHpzUEZxcjNjeFhvUDYtTG9jVkFDVVVTMF9XM1pMc0l4eGhEaFJhdms5YlItbmFuRDBwdWVCLXRPMlRYVQ?oc=5",
       "source": "MEP Middle East",
-      "date": "2026-12-16"
-    },
-    {
-      "title": "Object 1: Building beyond the boom",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQ1VNWlUzaXpNaVR4cGx6Tm1nVDZSY3lBcUw0VHVXZDZ3eHRva2tqQ2dBdjFleWZWMHJiRl9jTFNzUk8zN1FoYW5kVW9aT0VNMUExdEZUbGx6WmtPTkdYWXM2SkxZV2RIdEtXMTRkRzEzRWNKbVNrMzRGNmdNdGlleUZXUnBvUQ?oc=5",
-      "source": "Gulf Business",
       "date": "2026-12-16"
     }
   ]
