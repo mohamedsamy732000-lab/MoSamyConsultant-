@@ -2537,15 +2537,30 @@ load(false);setInterval(load,300000);
 .duo .dxc-2 b{font-size:16px}
 .duo .dxc-a{margin-top:auto;flex-wrap:wrap;gap:6px;padding:8px}
 .duo .dxc-a .dxb{flex:1 1 60px;font-size:12.5px;padding:4px 6px}
-/* تصغير بطاقتي الأخبار والصفقات */
-.duo{max-width:640px;gap:8px;padding-inline:14px}
-.duo .nb-head{padding:5px}.duo .nb-label b{font-size:12.5px}.duo .nb-label small{font-size:9px}
-.duo .nb-view{min-height:120px}.duo .nb-item{padding:7px;gap:4px}.duo .nb-ttl{font-size:12px}
-.duo .dxc-top{padding:5px}.duo .dxc h2{font-size:13px}.duo .dxc .s{font-size:9.5px;line-height:1.5}
-.duo .dxc-top small{margin-top:2px;font-size:10px}.duo .dxc-top>b{font-size:clamp(18px,4.8vw,26px)}
-.duo .dxc-2>div{padding:3px}.duo .dxc-2 span{font-size:9.5px}.duo .dxc-2 b{font-size:13px}
-.duo .dxg{padding:5px}.duo .dxg>span{font-size:10px;line-height:1.5}.duo .dxg b{font-size:16px}
-.duo .dxc-a{padding:5px;gap:5px}.duo .dxc-a .dxb{font-size:11px;padding:2px 5px}
+/* لاب: مستطيلين بعرض الشاشة | موبايل: مربعين */
+.duo .nb-box,.duo .dxc{border-radius:8px}
+@media (min-width:701px){
+.duo{max-width:none;padding-inline:16px;gap:14px}
+.duo .nb-box{flex-direction:row}.duo .nb-head{width:140px}.duo .nb-stage{flex:1;min-width:0}.duo .nb-view{min-height:190px}
+.duo .dxc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto}
+.duo .dxc-top{display:flex;flex-direction:column;justify-content:center}
+.duo .dxc-top>b{font-size:clamp(20px,2.4vw,36px)}
+.duo .dxc-2{grid-template-columns:1fr;align-content:center;border:0}.duo .dxc-2>div+div{border:0;border-top:1px solid var(--line)}
+.duo .dxg{border:0;border-inline-start:1px solid var(--line)}.duo .dxg b{font-size:clamp(18px,1.9vw,28px)}
+.duo .dxc-a{grid-column:1/-1;border-top:1px solid var(--line)}
+}
+@media (max-width:700px){
+.duo{gap:8px;padding-inline:8px;align-items:start}
+.duo>*{aspect-ratio:1/1;min-height:0}
+.duo .news-bar .nb-box,.duo .dxl>.wrap,.duo .dxc{min-height:0;height:100%;overflow:hidden}
+.duo .nb-head{padding:4px}.duo .nb-label{gap:2px}.duo .nb-label b{font-size:12px}.duo .nb-label small{display:none}
+.duo .nb-stage{flex:1;min-height:0}.duo .nb-view{min-height:0}.duo .nb-item{padding:6px;gap:3px}.duo .nb-ttl{font-size:11.5px;line-height:1.5;-webkit-line-clamp:3}
+.duo .dxc-top{padding:3px}.duo .dxc h2{font-size:12px}.duo .dxc-top .s,.duo .dxc-top small{display:none}.duo .dxc-top>b{font-size:19px}
+.duo .dxc-2>div{padding:2px}.duo .dxc-2>div:last-child{display:none}.duo .dxc-2{grid-template-columns:1fr}
+.duo .dxc-2 span{display:inline;font-size:10px}.duo .dxc-2 b{display:inline;font-size:12px;margin-inline-start:4px}
+.duo .dxg{padding:2px}.duo .dxg>span{font-size:9.5px;line-height:1.4}.duo .dxg>span+b+span{display:none}.duo .dxg b{font-size:14px}
+.duo .dxc-a{flex-wrap:nowrap;padding:4px;gap:4px}.duo .dxc-a .dxb{flex:1;font-size:10.5px;padding:1px 3px}
+}
 </style>
 </body>
 </html>
