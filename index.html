@@ -657,6 +657,9 @@ main section .wrap>h2.in::after{width:64px}
 .dxr u{grid-column:2/-1;height:5px;border-radius:3px;background:var(--land);text-decoration:none;overflow:hidden}.dxr u em{display:block;height:100%;background:var(--accent)}
 button.dxr{width:100%;font:inherit;font-size:14px;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);text-align:start;cursor:pointer}
 button.dxr:hover{background:var(--surface)}.dxr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dxr-go{grid-column:2/-1;justify-self:end;margin-top:6px;padding:4px 14px;border-radius:99px;background:#d4aa56;color:#10262b;font-size:12px;font-weight:700;animation:dxgo 1.8s ease-in-out infinite}
+@keyframes dxgo{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,170,86,.7)}50%{transform:scale(1.07);box-shadow:0 0 0 6px rgba(212,170,86,0)}}
+@media (prefers-reduced-motion:reduce){.dxr-go{animation:none}}
 .dxa{width:min(560px,calc(100% - 24px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .dxa::backdrop{background:rgba(8,19,22,.7)}
 .dxa .dxm-h{position:sticky;padding-top:18px}.dxa .dxm-h::before{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:currentColor;opacity:.45}.dxa h2{flex:1;font-size:17px;margin:0}
@@ -2445,7 +2448,7 @@ function render(){
  [].forEach.call(document.querySelectorAll(".dxlUp"),function(b){b.textContent=busy?t("بيحدّث…","Updating…"):t("تحديث","Refresh");b.disabled=busy});
  $("dxlSum").innerHTML=has?[[t("المبلغ (درهم)","Value (AED)"),nf.format(d.total)],[t("العدد","Deals"),nf.format(d.count)],[t("متوسط سعر القدم (درهم)","Avg price per sq ft (AED)"),psf]].map(function(x){return"<div><span>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join(""):"";
  $("dxlH1").textContent=t("المناطق حسب إجمالي المبلغ","Areas by total value");$("dxlH2").textContent=t("كل الصفقات","All deals");
- $("dxlAreas").innerHTML=A.map(function(a,i){return'<button type="button" class="dxr" aria-haspopup="dialog" data-area="'+esc(a[1])+'"><i>'+(i+1)+'</i><div>'+esc(t(a[0],a[1]))+'<div class="s">'+nf.format(a[2])+t(" صفقة"," deals")+'</div></div><b>'+money(a[3])+'</b><u><em style="width:'+(A[0][3]?a[3]/A[0][3]*100:0)+'%"></em></u></button>'}).join("");
+ $("dxlAreas").innerHTML=A.map(function(a,i){return'<button type="button" class="dxr" aria-haspopup="dialog" data-area="'+esc(a[1])+'"><i>'+(i+1)+'</i><div>'+esc(t(a[0],a[1]))+'<div class="s">'+nf.format(a[2])+t(" صفقة"," deals")+'</div></div><b>'+money(a[3])+'</b><u><em style="width:'+(A[0][3]?a[3]/A[0][3]*100:0)+'%"></em></u><span class="dxr-go">'+t("اعرض الصفقات","View deals")+'</span></button>'}).join("");
  $("dxlFeed").innerHTML=L.slice(0,shown).map(row).join("");
   $("dxlNext").hidden=L.length<=shown;
   renderArea();
