@@ -655,12 +655,20 @@ main section .wrap>h2.in::after{width:64px}
 .dxr{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .dxr i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#d4aa56;display:grid;place-items:center;font-size:12px}
 .dxr u{grid-column:2/-1;height:5px;border-radius:3px;background:var(--land);text-decoration:none;overflow:hidden}.dxr u em{display:block;height:100%;background:var(--accent)}
+button.dxr{width:100%;font:inherit;font-size:14px;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);text-align:start;cursor:pointer}
+button.dxr:hover{background:var(--surface)}.dxr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dxa{width:min(560px,calc(100% - 24px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.dxa::backdrop{background:rgba(8,19,22,.7)}
+.dxa .dxm-h{position:sticky;padding-top:18px}.dxa .dxm-h::before{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:currentColor;opacity:.45}.dxa h2{flex:1;font-size:17px;margin:0}
+.dxa-b{padding:8px 16px 16px}.dxa-b .s{font-size:12px;color:var(--muted)}
 </style>
 <div class="dxc"><div class="dxc-top"><h2 id="dxlT"></h2><div class="s" id="dxlSt" aria-live="polite"></div><small id="dxlL1"></small><b id="dxlTotal">—</b></div>
 <div class="dxc-2"><div><span id="dxlL2"></span><b id="dxlCount">—</b></div><div><span id="dxlL3"></span><b id="dxlPsf">—</b></div></div>
 <div class="dxc-a"><button type="button" class="dxb" id="dxlMore"></button><button type="button" class="dxb o dxlUp"></button></div></div>
 <dialog class="dxm" id="dxlM" aria-labelledby="dxlMT"><div class="dxm-h"><h2 id="dxlMT"></h2><button type="button" class="dxb dxlUp"></button><button type="button" class="dxb o" id="dxlX"></button></div>
 <div class="dxm-b"><div class="s" id="dxlSt2"></div><div class="dxm-k" id="dxlSum"></div><h3 id="dxlH1"></h3><div id="dxlAreas"></div><h3 id="dxlH2"></h3><div id="dxlFeed"></div><p><button type="button" class="dxb" id="dxlNext"></button></p><p class="dxl-nt" id="dxlSrc"></p></div></dialog>
+<dialog class="dxa" id="dxlA" aria-labelledby="dxlAT"><div class="dxm-h"><h2 id="dxlAT"></h2><button type="button" class="dxb o" id="dxlAX"></button></div>
+<div class="dxa-b"><div class="s" id="dxlAS"></div><div id="dxlAL"></div><p><button type="button" class="dxb" id="dxlAN"></button></p></div></dialog>
 </div></div>
 </div>
 <div class="steps-bar" role="region" aria-labelledby="sbLbl"><div class="sb-wrap"><div class="sb-label" id="sbLbl">خطوات العمل معايا</div><div class="sb-view"><ol class="sb-track"><li class="sb-item"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li></ol></div></div></div>  <div class="hero" id="home"><div class="wrap">
@@ -2332,6 +2340,7 @@ var MAP=[
  {m:".rmodal",p:".box",x:".x"},
  {m:".smodal",p:".spanel",x:".sclose"},
  {m:".pmodal",p:".ppanel",x:".pclose"},
+ {m:".dxa",p:".dxa",x:"#dxlAX"},
  {m:".lbx",p:"img",x:".lx"}
 ];
 var S=null;
@@ -2411,6 +2420,17 @@ function status(){
  if(!data||!data.day)return msg||t("لسه مفيش بيانات","No data yet");
  var u=new Date(data.updated).toLocaleString(en()?"en-GB":"ar-AE-u-nu-latn",{timeZone:"Asia/Dubai",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
  return (msg?msg+" | ":"")+t("صفقات يوم ","Deals of ")+data.day+t("، آخر سحب ",", fetched ")+u}
+function row(x){return'<div class="dxl-dl"><div>'+esc(t(x.type_ar||x.type,x.type))+t(" في "," in ")+esc(t(x.area_ar||x.area,x.area))+'<div class="s">'+[x.project,x.rooms,x.sqm?nf.format(Math.round(x.sqm*10.7639))+t(" قدم²"," sq ft"):"",x.offplan,String(x.time).slice(11,16)].filter(Boolean).map(esc).join(" | ")+'</div></div><div>'+money(x.value)+"</div></div>"}
+var area=null,areaShown=50;
+function renderArea(){
+  if(area===null)return;
+  var L=((data||{}).deals||[]).filter(function(x){return String(x.area)===area}),sum=L.reduce(function(s,x){return s+x.value},0);
+  $("dxlAT").textContent=L.length?t(L[0].area_ar||L[0].area,L[0].area):area;
+  $("dxlAS").textContent=nf.format(L.length)+t(" صفقة | الإجمالي "," deals | Total ")+money(sum)+t(" درهم"," AED");
+  $("dxlAL").innerHTML=L.slice(0,areaShown).map(row).join("");
+  $("dxlAX").textContent=t("إغلاق","Close");$("dxlAN").textContent=t("اعرض صفقات أكتر","Show more deals");
+  $("dxlAN").hidden=L.length<=areaShown;
+}
 function render(){
  var d=data||{},L=d.deals||[],has=!!d.day;
  $("dxlT").textContent=$("dxlMT").textContent=t("صفقات دبي","Dubai sales");
@@ -2425,9 +2445,10 @@ function render(){
  [].forEach.call(document.querySelectorAll(".dxlUp"),function(b){b.textContent=busy?t("بيحدّث…","Updating…"):t("تحديث","Refresh");b.disabled=busy});
  $("dxlSum").innerHTML=has?[[t("المبلغ (درهم)","Value (AED)"),nf.format(d.total)],[t("العدد","Deals"),nf.format(d.count)],[t("متوسط سعر القدم (درهم)","Avg price per sq ft (AED)"),psf]].map(function(x){return"<div><span>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join(""):"";
  $("dxlH1").textContent=t("المناطق حسب إجمالي المبلغ","Areas by total value");$("dxlH2").textContent=t("كل الصفقات","All deals");
- $("dxlAreas").innerHTML=A.map(function(a,i){return'<div class="dxr"><i>'+(i+1)+'</i><div>'+esc(t(a[0],a[1]))+'<div class="s">'+nf.format(a[2])+t(" صفقة"," deals")+'</div></div><b>'+money(a[3])+'</b><u><em style="width:'+(A[0][3]?a[3]/A[0][3]*100:0)+'%"></em></u></div>'}).join("");
- $("dxlFeed").innerHTML=L.slice(0,shown).map(function(x){return'<div class="dxl-dl"><div>'+esc(t(x.type_ar||x.type,x.type))+t(" في "," in ")+esc(t(x.area_ar||x.area,x.area))+'<div class="s">'+[x.project,x.rooms,x.sqm?nf.format(Math.round(x.sqm*10.7639))+t(" قدم²"," sq ft"):"",x.offplan,String(x.time).slice(11,16)].filter(Boolean).map(esc).join(" | ")+'</div></div><div>'+money(x.value)+"</div></div>"}).join("");
- $("dxlNext").hidden=L.length<=shown;
+ $("dxlAreas").innerHTML=A.map(function(a,i){return'<button type="button" class="dxr" aria-haspopup="dialog" data-area="'+esc(a[1])+'"><i>'+(i+1)+'</i><div>'+esc(t(a[0],a[1]))+'<div class="s">'+nf.format(a[2])+t(" صفقة"," deals")+'</div></div><b>'+money(a[3])+'</b><u><em style="width:'+(A[0][3]?a[3]/A[0][3]*100:0)+'%"></em></u></button>'}).join("");
+ $("dxlFeed").innerHTML=L.slice(0,shown).map(row).join("");
+  $("dxlNext").hidden=L.length<=shown;
+  renderArea();
  $("dxlSrc").textContent=t("المصدر: البيانات المفتوحة لدائرة الأراضي والأملاك بدبي، وقد تتأخر عن لحظة إغلاق الصفقة.","Source: Dubai Land Department open data. Registration may lag behind closing.");
 }
 function load(manual){
@@ -2442,6 +2463,11 @@ $("dxlMore").onclick=function(){shown=50;render();$("dxlM").showModal();document
 $("dxlX").onclick=function(){$("dxlM").close()};
 $("dxlM").addEventListener("close",function(){document.body.style.overflow=""});
 $("dxlNext").onclick=function(){shown+=100;render()};
+$("dxlAreas").onclick=function(e){var b=e.target.closest("[data-area]");if(!b)return;area=b.getAttribute("data-area");areaShown=50;renderArea();$("dxlA").showModal();$("dxlA").scrollTop=0};
+$("dxlAX").onclick=function(){$("dxlA").close()};
+$("dxlAN").onclick=function(){areaShown+=100;renderArea()};
+$("dxlA").onclick=function(e){if(e.target===this)this.close()};
+$("dxlA").addEventListener("close",function(){area=null});
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 load(false);setInterval(load,300000);
 })();
