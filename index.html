@@ -676,10 +676,6 @@ button.dxr:hover{background:var(--surface)}.dxr:focus-visible{outline:2px solid 
 <dialog class="dxa" id="dxlA" aria-labelledby="dxlAT"><div class="dxm-h"><h2 id="dxlAT"></h2><button type="button" class="dxb o" id="dxlAX"></button></div>
 <div class="dxa-b"><div class="s" id="dxlAS"></div><div id="dxlAL"></div><p><button type="button" class="dxb" id="dxlAN"></button></p></div></dialog>
 </div></div>
-<aside class="fx" aria-labelledby="fxT"><h2 id="fxT">العملات</h2><ul>
-<li><span id="fxL0"></span><b id="fxUSD" dir="ltr">—</b></li><li><span id="fxL1"></span><b id="fxEUR" dir="ltr">—</b></li><li><span id="fxL2"></span><b id="fxEGP" dir="ltr">—</b></li></ul>
-<p id="fxS" aria-live="polite"></p></aside>
-
 </div>
 <div class="steps-bar" role="region" aria-labelledby="sbLbl"><div class="sb-wrap"><div class="sb-label" id="sbLbl">خطوات العمل معايا</div><div class="sb-view"><ol class="sb-track"><li class="sb-item"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">1</span><span class="sb-tx"><b class="sb-t">استشارة أولية</b><span class="sb-d">بنتكلم عن هدفك وميزانيتك واحتياجك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">2</span><span class="sb-tx"><b class="sb-t">دراسة السوق</b><span class="sb-d">بحلل المناطق والأسعار والعائد المتوقع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">3</span><span class="sb-tx"><b class="sb-t">اختيار العقار</b><span class="sb-d">برشّح لك أنسب وحدة وبراجع المطوّر والأوراق.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">4</span><span class="sb-tx"><b class="sb-t">الحجز والتعاقد</b><span class="sb-d">بتابع الحجز وبراجع العقد قبل ما توقّع.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">5</span><span class="sb-tx"><b class="sb-t">المتابعة والتسليم</b><span class="sb-d">بفضل معاك لحد ما تستلم وحدتك.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">6</span><span class="sb-tx"><b class="sb-t">تأجير العقار</b><span class="sb-d">بساعدك تحدد الإيجار وتلاقي المستأجر المناسب.</span></span></li><li class="sb-item" aria-hidden="true"><span class="sb-n" aria-hidden="true">7</span><span class="sb-tx"><b class="sb-t">إعادة البيع</b><span class="sb-d">لو احتجت تبيع بعد كده، بساعدك في التقييم والتسويق.</span></span></li></ol></div></div></div>  <div class="hero" id="home"><div class="wrap">
 <div>
@@ -2417,29 +2413,6 @@ document.addEventListener("touchcancel",end,{passive:true,capture:true});
 })();
 </script>
 <script>
-/* أسعار العملات من Coinbase، بتتحدّث كل دقيقة */
-(function(){
-var $=function(i){return document.getElementById(i)},r=null,at=null,fail=false;
-function t(a,e){return document.documentElement.lang==="en"?e:a}
-function render(){
- $("fxT").textContent=t("العملات","Currencies");
- $("fxL0").textContent=t("1 دولار = درهم","1 USD = AED");
- $("fxL1").textContent=t("1 يورو = درهم","1 EUR = AED");
- $("fxL2").textContent=t("1 درهم = جنيه مصري","1 AED = EGP");
- if(r){$("fxUSD").textContent=(1/r.USD).toFixed(2);$("fxEUR").textContent=(1/r.EUR).toFixed(2);$("fxEGP").textContent=(+r.EGP).toFixed(2)}
- $("fxS").textContent=at?(fail?t("تعذّر التحديث، آخر سعر ","Update failed, last rate "):t("آخر تحديث ","Updated "))+at.toLocaleTimeString("en-GB")+t(" | سعر استرشادي"," | Indicative rate"):fail?t("الأسعار مش متاحة دلوقتي","Rates unavailable"):t("بيحمّل…","Loading…");
-}
-function load(){
- fetch("https://api.coinbase.com/v2/exchange-rates?currency=AED",{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
-  var n=j.data.rates;if(!(n.USD>0&&n.EUR>0&&n.EGP>0))throw 0;r=n;at=new Date();fail=false;
- }).catch(function(){fail=true}).then(render);
-}
-new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
-render();load();setInterval(function(){if(!document.hidden)load()},60000);
-})();
-</script>
-<script>
 /* صفقات دبي: بيقرأ sales.json اللي بيحدّثه GitHub Actions */
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -2565,16 +2538,5 @@ load(false);setInterval(load,300000);
 .duo .dxc-a{margin-top:auto;flex-wrap:wrap;gap:6px;padding:8px}
 .duo .dxc-a .dxb{flex:1 1 60px;font-size:12.5px;padding:4px 6px}
 </style>
-<style>
-.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr)}
-.fx{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:center}
-.fx h2{margin:0;padding:8px;font-size:15px;background:var(--deep);color:var(--deep-ink)}
-.fx ul{flex:1;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
-.fx li{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 3px;border-bottom:1px solid var(--line)}
-.fx li span{font-size:11px;color:var(--muted)}.fx li b{font-size:clamp(18px,4.6vw,30px);color:var(--accent);font-variant-numeric:tabular-nums}
-.fx p{margin:0;padding:6px 4px;font-size:10px;line-height:1.6;color:var(--muted)}
-@media (max-width:480px){.duo{gap:6px;padding-inline:6px}.duo .nb-ttl{font-size:12.5px}}
-</style>
-
 </body>
 </html>
